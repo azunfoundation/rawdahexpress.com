@@ -1,0 +1,517 @@
+/* ========================================
+   RAWDAH EXPRESS — ANIMATIONS CSS
+   Premium micro-interactions and scroll effects
+   ======================================== */
+
+/* ========================================
+   KEYFRAME DEFINITIONS
+   ======================================== */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); }
+    to   { transform: translateY(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-12px); }
+}
+
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    33%       { transform: translateY(-8px) rotate(2deg); }
+    66%       { transform: translateY(4px) rotate(-1deg); }
+}
+
+@keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.04); }
+}
+
+@keyframes pulseSlow {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.7; }
+}
+
+@keyframes rotateIn {
+    from { opacity: 0; transform: rotate(-10deg) scale(0.9); }
+    to   { opacity: 1; transform: rotate(0) scale(1); }
+}
+
+@keyframes drawLine {
+    from { height: 0; }
+    to   { height: 100%; }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+@keyframes bounceIn {
+    0%   { opacity: 0; transform: scale(0.3); }
+    50%  { opacity: 1; transform: scale(1.05); }
+    70%  { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50%       { background-position: 100% 50%; }
+}
+
+@keyframes heroTextReveal {
+    from { opacity: 0; transform: translateY(30px) skewY(2deg); }
+    to   { opacity: 1; transform: translateY(0) skewY(0); }
+}
+
+@keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(197, 165, 114, 0.3); }
+    50%       { box-shadow: 0 0 40px rgba(197, 165, 114, 0.6); }
+}
+
+@keyframes borderDraw {
+    from { stroke-dashoffset: 1000; }
+    to   { stroke-dashoffset: 0; }
+}
+
+@keyframes countUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInMobileMenu {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(0); }
+}
+
+@keyframes overlayFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes preloaderFade {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+
+/* ========================================
+   SCROLL ANIMATION BASE STATES
+   Elements start invisible; JS adds --visible
+   ======================================== */
+
+.re-animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.re-animate--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Direction variants */
+.re-animate--fade-down {
+    transform: translateY(-30px);
+}
+
+.re-animate--fade-left {
+    transform: translateX(-40px);
+}
+
+.re-animate--fade-right {
+    transform: translateX(40px);
+}
+
+.re-animate--scale {
+    transform: scale(0.9);
+    opacity: 0;
+}
+
+.re-animate--scale.re-animate--visible {
+    transform: scale(1);
+}
+
+/* Delay variants */
+.re-animate--delay-1 { transition-delay: 0.1s; }
+.re-animate--delay-2 { transition-delay: 0.2s; }
+.re-animate--delay-3 { transition-delay: 0.3s; }
+.re-animate--delay-4 { transition-delay: 0.4s; }
+.re-animate--delay-5 { transition-delay: 0.5s; }
+.re-animate--delay-6 { transition-delay: 0.6s; }
+.re-animate--delay-7 { transition-delay: 0.7s; }
+.re-animate--delay-8 { transition-delay: 0.8s; }
+
+/* ========================================
+   HOVER EFFECTS
+   ======================================== */
+
+/* Lift on hover */
+.re-hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.re-hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+/* Glow on hover */
+.re-hover-glow {
+    transition: box-shadow 0.3s ease;
+}
+.re-hover-glow:hover {
+    box-shadow: 0 0 30px rgba(10, 104, 71, 0.3);
+}
+
+/* Scale on hover */
+.re-hover-scale {
+    transition: transform 0.3s ease;
+}
+.re-hover-scale:hover {
+    transform: scale(1.05);
+}
+
+/* Gold glow on hover */
+.re-hover-gold-glow:hover {
+    box-shadow: 0 0 30px rgba(197, 165, 114, 0.4);
+    animation: glowPulse 2s infinite;
+}
+
+/* Shine sweep effect on hover */
+.re-hover-shine {
+    position: relative;
+    overflow: hidden;
+}
+.re-hover-shine::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transform: skewX(-15deg);
+    transition: left 0.5s ease;
+}
+.re-hover-shine:hover::before {
+    left: 150%;
+}
+
+/* Image zoom on card hover */
+.re-card:hover .re-card__image,
+.re-package-card:hover .re-card__image {
+    transform: scale(1.06);
+}
+
+/* ========================================
+   SPECIAL TEXT EFFECTS
+   ======================================== */
+
+/* Gradient text (emerald to gold) */
+.re-gradient-text {
+    background: linear-gradient(135deg, #0A6847 0%, #C5A572 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Gold shimmer animated text */
+.re-gold-shimmer {
+    background: linear-gradient(90deg, #C5A572 0%, #f0d080 40%, #C5A572 60%, #A88B5A 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+}
+
+/* ========================================
+   GLASSMORPHISM
+   ======================================== */
+.re-glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.re-glass--dark {
+    background: rgba(12, 24, 33, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.re-glass--gold {
+    background: rgba(197, 165, 114, 0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(197, 165, 114, 0.3);
+}
+
+/* ========================================
+   LOADING SPINNERS
+   ======================================== */
+.re-spinner {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    vertical-align: middle;
+}
+
+.re-spinner--small {
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+}
+
+.re-spinner--dark {
+    border-color: rgba(10, 104, 71, 0.3);
+    border-top-color: #0A6847;
+}
+
+/* ========================================
+   FLOATING ELEMENTS
+   ======================================== */
+.re-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+.re-float--slow {
+    animation: floatSlow 6s ease-in-out infinite;
+}
+
+.re-float--delay-1 { animation-delay: 0.5s; }
+.re-float--delay-2 { animation-delay: 1s; }
+.re-float--delay-3 { animation-delay: 1.5s; }
+
+/* ========================================
+   HERO SECTION ANIMATIONS
+   ======================================== */
+.re-hero__label {
+    animation: fadeInDown 0.8s ease 0.3s both;
+}
+
+.re-hero__title {
+    animation: heroTextReveal 1s ease 0.5s both;
+}
+
+.re-hero__subtitle {
+    animation: fadeInUp 0.8s ease 0.8s both;
+}
+
+.re-hero__actions {
+    animation: fadeInUp 0.8s ease 1s both;
+}
+
+.re-hero__trust {
+    animation: fadeInUp 0.8s ease 1.2s both;
+}
+
+.re-hero__scroll-indicator {
+    animation: fadeIn 1s ease 2s both;
+}
+
+/* Scroll indicator bounce */
+@keyframes scrollBounce {
+    0%, 100% { transform: translateY(0) translateX(-50%); }
+    50%       { transform: translateY(8px) translateX(-50%); }
+}
+
+.re-hero__scroll-arrow {
+    animation: scrollBounce 2s ease-in-out infinite;
+}
+
+/* ========================================
+   PARALLAX
+   ======================================== */
+@media (min-width: 1024px) {
+    .re-parallax-bg {
+        background-attachment: fixed;
+        background-size: cover;
+        background-position: center;
+    }
+}
+
+/* ========================================
+   TIMELINE DRAW ANIMATION
+   ======================================== */
+.re-timeline__line {
+    animation: drawLine 2s ease forwards;
+    animation-play-state: paused;
+}
+
+.re-timeline--animated .re-timeline__line {
+    animation-play-state: running;
+}
+
+/* ========================================
+   GRADIENT ANIMATED BACKGROUNDS
+   ======================================== */
+.re-animated-gradient {
+    background: linear-gradient(270deg, #0A6847, #064D34, #0D8A5F, #C5A572);
+    background-size: 400% 400%;
+    animation: gradientShift 10s ease infinite;
+}
+
+/* ========================================
+   BUTTON PRESS EFFECT
+   ======================================== */
+.re-btn:active {
+    transform: translateY(1px) scale(0.99);
+}
+
+/* ========================================
+   MOBILE MENU SLIDE ANIMATION
+   ======================================== */
+.re-mobile-menu__drawer {
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.re-mobile-menu--open .re-mobile-menu__drawer {
+    transform: translateX(0);
+}
+
+.re-mobile-menu__overlay {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.re-mobile-menu--open .re-mobile-menu__overlay {
+    opacity: 1;
+}
+
+/* ========================================
+   CARD IMAGE OVERFLOW ZOOM
+   ======================================== */
+.re-card__image-wrap {
+    overflow: hidden;
+    border-radius: inherit;
+}
+
+.re-card__image-wrap img {
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ========================================
+   FEATURE ICON BOUNCE ON HOVER
+   ======================================== */
+.re-feature-card:hover .re-feature-card__icon {
+    animation: bounceIn 0.4s ease;
+}
+
+/* ========================================
+   WHATSAPP FLOAT BUTTON
+   ======================================== */
+@keyframes whatsappPop {
+    0%   { transform: scale(0) rotate(-180deg); }
+    60%  { transform: scale(1.15) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+.re-whatsapp-float {
+    animation: whatsappPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 3s both;
+}
+
+/* ========================================
+   PROGRESS BAR (booking steps)
+   ======================================== */
+.re-steps__line--completed::after {
+    animation: slideRight 0.4s ease forwards;
+}
+
+@keyframes slideRight {
+    from { width: 0%; }
+    to   { width: 100%; }
+}
+
+/* ========================================
+   TRUST BADGE ANIMATION
+   ======================================== */
+.re-trust-badge {
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.re-trust-badge:hover {
+    transform: translateY(-3px);
+    background: rgba(197, 165, 114, 0.15);
+}
+
+/* ========================================
+   PRICING CARD FEATURED ANIMATION
+   ======================================== */
+.re-pricing-card--featured {
+    animation: pulse 3s ease-in-out infinite;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .re-animate {
+        opacity: 1;
+        transform: none;
+    }
+
+    .re-animate--visible {
+        opacity: 1;
+        transform: none;
+    }
+}

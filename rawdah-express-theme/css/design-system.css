@@ -1,0 +1,884 @@
+/* ==========================================================================
+   RAWDAH EXPRESS — Design System Foundation
+   Version: 1.0.0
+   Description: CSS custom properties, reset, typography, utilities, and
+                foundational layout primitives for the Rawdah Express theme.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. CSS CUSTOM PROPERTIES
+   -------------------------------------------------------------------------- */
+
+:root {
+    /* ---- Colors ---- */
+    --re-color-primary:          #0A6847;
+    --re-color-primary-light:    #0D8A5F;
+    --re-color-primary-dark:     #064D34;
+    --re-color-primary-rgb:      10, 104, 71;
+
+    --re-color-secondary:        #C5A572;
+    --re-color-secondary-light:  #D4BA8E;
+    --re-color-secondary-dark:   #A88B5A;
+    --re-color-secondary-rgb:    197, 165, 114;
+
+    --re-color-accent:           #FDF6EC;
+    --re-color-background:       #FFFFFF;
+    --re-color-surface:          #F8F9FA;
+
+    --re-color-text-primary:     #1A1A2E;
+    --re-color-text-secondary:   #4A4A5A;
+    --re-color-text-light:       #7A7A8A;
+
+    --re-color-dark-bg:          #0C1821;
+    --re-color-dark-surface:     #152232;
+    --re-color-dark-bg-rgb:      12, 24, 33;
+
+    --re-color-border:           #E8E8E8;
+
+    --re-color-success:          #28A745;
+    --re-color-error:            #DC3545;
+    --re-color-warning:          #FFC107;
+
+    /* ---- Typography ---- */
+    --re-font-heading:           'Playfair Display', serif;
+    --re-font-body:              'Inter', sans-serif;
+    --re-font-accent:            'Cormorant Garamond', serif;
+
+    --re-fw-light:    300;
+    --re-fw-regular:  400;
+    --re-fw-medium:   500;
+    --re-fw-semibold: 600;
+    --re-fw-bold:     700;
+
+    --re-lh-tight:    1.2;
+    --re-lh-snug:     1.4;
+    --re-lh-normal:   1.7;
+    --re-lh-relaxed:  1.9;
+
+    /* ---- Spacing scale (rem) ---- */
+    --re-space-xxs:  0.25rem;
+    --re-space-xs:   0.5rem;
+    --re-space-sm:   0.75rem;
+    --re-space-md:   1rem;
+    --re-space-lg:   1.5rem;
+    --re-space-xl:   2rem;
+    --re-space-2xl:  2.5rem;
+    --re-space-3xl:  3rem;
+    --re-space-4xl:  4rem;
+    --re-space-5xl:  5rem;
+    --re-space-6xl:  6rem;
+    --re-space-8xl:  8rem;
+
+    /* ---- Shadows ---- */
+    --re-shadow-xs:      0 1px 2px rgba(0, 0, 0, 0.04);
+    --re-shadow-sm:      0 2px 4px rgba(0, 0, 0, 0.06);
+    --re-shadow-md:      0 4px 12px rgba(0, 0, 0, 0.08);
+    --re-shadow-lg:      0 8px 24px rgba(0, 0, 0, 0.10);
+    --re-shadow-xl:      0 16px 48px rgba(0, 0, 0, 0.12);
+    --re-shadow-2xl:     0 24px 64px rgba(0, 0, 0, 0.16);
+    --re-shadow-inner:   inset 0 2px 4px rgba(0, 0, 0, 0.06);
+    --re-shadow-emerald: 0 4px 14px rgba(10, 104, 71, 0.25);
+    --re-shadow-gold:    0 4px 14px rgba(197, 165, 114, 0.30);
+
+    /* ---- Border radius ---- */
+    --re-radius-sm:   4px;
+    --re-radius-md:   8px;
+    --re-radius-lg:   16px;
+    --re-radius-xl:   24px;
+    --re-radius-full: 9999px;
+
+    /* ---- Transitions ---- */
+    --re-transition-fast:   0.15s ease;
+    --re-transition-base:   0.3s ease;
+    --re-transition-slow:   0.5s ease;
+    --re-transition-spring: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* ---- Z-index scale ---- */
+    --re-z-behind:     -1;
+    --re-z-base:       1;
+    --re-z-dropdown:   100;
+    --re-z-sticky:     200;
+    --re-z-fixed:      300;
+    --re-z-overlay:    400;
+    --re-z-modal:      500;
+    --re-z-popover:    600;
+    --re-z-tooltip:    700;
+    --re-z-toast:      800;
+    --re-z-lightbox:   10000;
+
+    /* ---- Layout ---- */
+    --re-container-max: 1200px;
+    --re-container-pad: 1.5rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. CSS RESET / NORMALIZE
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    font-size: 100%;
+    line-height: 1.15;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    min-height: 100vh;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+}
+
+/* Remove default list styles */
+ul,
+ol {
+    list-style: none;
+}
+
+/* Reset anchors */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Form element normalization */
+input,
+button,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+    border: none;
+    background: none;
+    outline: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Table normalization */
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+/* Remove built-in form typography styles */
+input::placeholder,
+textarea::placeholder {
+    color: var(--re-color-text-light);
+    opacity: 1;
+}
+
+/* Prevent iOS input zoom */
+@supports (-webkit-touch-callout: none) {
+    input,
+    textarea,
+    select {
+        font-size: 16px;
+    }
+}
+
+/* Remove animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Selection color */
+::selection {
+    background: rgba(var(--re-color-primary-rgb), 0.15);
+    color: var(--re-color-primary-dark);
+}
+
+/* Scrollbar styling (Webkit) */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--re-color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--re-color-secondary);
+    border-radius: var(--re-radius-full);
+    border: 2px solid var(--re-color-surface);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--re-color-secondary-dark);
+}
+
+/* Firefox scrollbar */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--re-color-secondary) var(--re-color-surface);
+}
+
+
+/* --------------------------------------------------------------------------
+   3. BASE TYPOGRAPHY
+   -------------------------------------------------------------------------- */
+
+body {
+    font-family: var(--re-font-body);
+    font-size: 1rem;
+    font-weight: var(--re-fw-regular);
+    line-height: var(--re-lh-normal);
+    color: var(--re-color-text-secondary);
+    background-color: var(--re-color-background);
+}
+
+/* — Headings — */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--re-font-heading);
+    color: var(--re-color-text-primary);
+    line-height: var(--re-lh-tight);
+    margin-bottom: 0.5em;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: var(--re-fw-bold);
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: var(--re-fw-semibold);
+    letter-spacing: -0.01em;
+}
+
+h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: var(--re-fw-semibold);
+}
+
+h4 {
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: var(--re-fw-medium);
+}
+
+h5 {
+    font-size: 1.125rem;
+    font-weight: var(--re-fw-medium);
+}
+
+h6 {
+    font-size: 1rem;
+    font-weight: var(--re-fw-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* — Paragraphs — */
+
+p {
+    margin-bottom: 1.25em;
+    max-width: 72ch;
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+/* — Links — */
+
+a {
+    color: var(--re-color-primary);
+    transition: color var(--re-transition-fast);
+}
+
+a:hover,
+a:focus-visible {
+    color: var(--re-color-primary-dark);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--re-color-primary);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* — Lists (within content areas) — */
+
+.re-content ul,
+.re-content ol {
+    margin-bottom: 1.25em;
+    padding-left: 1.5em;
+}
+
+.re-content ul {
+    list-style-type: disc;
+}
+
+.re-content ol {
+    list-style-type: decimal;
+}
+
+.re-content li {
+    margin-bottom: 0.5em;
+    line-height: var(--re-lh-normal);
+}
+
+.re-content li::marker {
+    color: var(--re-color-primary);
+}
+
+/* — Blockquotes — */
+
+blockquote {
+    position: relative;
+    padding: var(--re-space-lg) var(--re-space-xl);
+    margin: var(--re-space-xl) 0;
+    border-left: 4px solid var(--re-color-secondary);
+    background: var(--re-color-accent);
+    border-radius: 0 var(--re-radius-md) var(--re-radius-md) 0;
+    font-family: var(--re-font-accent);
+    font-size: 1.125rem;
+    font-style: italic;
+    color: var(--re-color-text-primary);
+    line-height: var(--re-lh-relaxed);
+}
+
+blockquote p {
+    margin-bottom: 0;
+    max-width: none;
+}
+
+blockquote cite {
+    display: block;
+    margin-top: var(--re-space-sm);
+    font-size: 0.875rem;
+    font-style: normal;
+    font-family: var(--re-font-body);
+    color: var(--re-color-text-light);
+}
+
+/* — Horizontal rule — */
+
+hr {
+    border: none;
+    height: 1px;
+    background: var(--re-color-border);
+    margin: var(--re-space-3xl) 0;
+}
+
+/* — Small, strong, em — */
+
+strong,
+b {
+    font-weight: var(--re-fw-semibold);
+    color: var(--re-color-text-primary);
+}
+
+small {
+    font-size: 0.875rem;
+}
+
+/* — Code — */
+
+code {
+    font-family: 'Fira Code', 'Courier New', monospace;
+    font-size: 0.875em;
+    background: var(--re-color-surface);
+    padding: 0.15em 0.4em;
+    border-radius: var(--re-radius-sm);
+    color: var(--re-color-primary-dark);
+}
+
+pre {
+    background: var(--re-color-dark-bg);
+    color: #E8E8E8;
+    padding: var(--re-space-lg);
+    border-radius: var(--re-radius-md);
+    overflow-x: auto;
+    margin-bottom: 1.25em;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+/* — Mark — */
+
+mark {
+    background: rgba(var(--re-color-secondary-rgb), 0.3);
+    padding: 0.1em 0.3em;
+    border-radius: 2px;
+}
+
+/* — Accent font utility — */
+
+.re-font-accent {
+    font-family: var(--re-font-accent);
+}
+
+.re-font-heading {
+    font-family: var(--re-font-heading);
+}
+
+
+/* --------------------------------------------------------------------------
+   4. UTILITY CLASSES
+   -------------------------------------------------------------------------- */
+
+/* — Text alignment — */
+
+.re-text-left    { text-align: left; }
+.re-text-center  { text-align: center; }
+.re-text-right   { text-align: right; }
+
+/* — Text transforms — */
+
+.re-text-upper   { text-transform: uppercase; letter-spacing: 0.05em; }
+.re-text-lower   { text-transform: lowercase; }
+.re-text-capitalize { text-transform: capitalize; }
+
+/* — Text colors — */
+
+.re-text-primary   { color: var(--re-color-primary); }
+.re-text-secondary { color: var(--re-color-secondary); }
+.re-text-white     { color: #FFFFFF; }
+.re-text-dark      { color: var(--re-color-text-primary); }
+.re-text-muted     { color: var(--re-color-text-light); }
+.re-text-success   { color: var(--re-color-success); }
+.re-text-error     { color: var(--re-color-error); }
+.re-text-warning   { color: var(--re-color-warning); }
+
+/* — Font sizes — */
+
+.re-text-xs   { font-size: 0.75rem; }
+.re-text-sm   { font-size: 0.875rem; }
+.re-text-base { font-size: 1rem; }
+.re-text-lg   { font-size: 1.125rem; }
+.re-text-xl   { font-size: 1.25rem; }
+.re-text-2xl  { font-size: 1.5rem; }
+.re-text-3xl  { font-size: 2rem; }
+
+/* — Font weights — */
+
+.re-fw-light     { font-weight: var(--re-fw-light); }
+.re-fw-regular   { font-weight: var(--re-fw-regular); }
+.re-fw-medium    { font-weight: var(--re-fw-medium); }
+.re-fw-semibold  { font-weight: var(--re-fw-semibold); }
+.re-fw-bold      { font-weight: var(--re-fw-bold); }
+
+/* — Spacing: margin — */
+
+.re-mt-0   { margin-top: 0; }
+.re-mt-xs  { margin-top: var(--re-space-xs); }
+.re-mt-sm  { margin-top: var(--re-space-sm); }
+.re-mt-md  { margin-top: var(--re-space-md); }
+.re-mt-lg  { margin-top: var(--re-space-lg); }
+.re-mt-xl  { margin-top: var(--re-space-xl); }
+.re-mt-2xl { margin-top: var(--re-space-2xl); }
+.re-mt-3xl { margin-top: var(--re-space-3xl); }
+.re-mt-4xl { margin-top: var(--re-space-4xl); }
+
+.re-mb-0   { margin-bottom: 0; }
+.re-mb-xs  { margin-bottom: var(--re-space-xs); }
+.re-mb-sm  { margin-bottom: var(--re-space-sm); }
+.re-mb-md  { margin-bottom: var(--re-space-md); }
+.re-mb-lg  { margin-bottom: var(--re-space-lg); }
+.re-mb-xl  { margin-bottom: var(--re-space-xl); }
+.re-mb-2xl { margin-bottom: var(--re-space-2xl); }
+.re-mb-3xl { margin-bottom: var(--re-space-3xl); }
+.re-mb-4xl { margin-bottom: var(--re-space-4xl); }
+
+.re-mx-auto { margin-left: auto; margin-right: auto; }
+
+/* — Spacing: padding — */
+
+.re-p-0   { padding: 0; }
+.re-p-xs  { padding: var(--re-space-xs); }
+.re-p-sm  { padding: var(--re-space-sm); }
+.re-p-md  { padding: var(--re-space-md); }
+.re-p-lg  { padding: var(--re-space-lg); }
+.re-p-xl  { padding: var(--re-space-xl); }
+.re-p-2xl { padding: var(--re-space-2xl); }
+.re-p-3xl { padding: var(--re-space-3xl); }
+
+.re-py-md { padding-top: var(--re-space-md); padding-bottom: var(--re-space-md); }
+.re-py-lg { padding-top: var(--re-space-lg); padding-bottom: var(--re-space-lg); }
+.re-py-xl { padding-top: var(--re-space-xl); padding-bottom: var(--re-space-xl); }
+.re-py-2xl { padding-top: var(--re-space-2xl); padding-bottom: var(--re-space-2xl); }
+.re-py-3xl { padding-top: var(--re-space-3xl); padding-bottom: var(--re-space-3xl); }
+
+.re-px-md { padding-left: var(--re-space-md); padding-right: var(--re-space-md); }
+.re-px-lg { padding-left: var(--re-space-lg); padding-right: var(--re-space-lg); }
+.re-px-xl { padding-left: var(--re-space-xl); padding-right: var(--re-space-xl); }
+
+/* — Visibility — */
+
+.re-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.re-hidden       { display: none !important; }
+.re-visible      { visibility: visible; }
+.re-invisible    { visibility: hidden; }
+.re-overflow-hidden { overflow: hidden; }
+
+/* — Display — */
+
+.re-block       { display: block; }
+.re-inline-block { display: inline-block; }
+.re-inline      { display: inline; }
+
+/* — Flexbox helpers — */
+
+.re-flex         { display: flex; }
+.re-inline-flex  { display: inline-flex; }
+.re-flex-wrap    { flex-wrap: wrap; }
+.re-flex-col     { flex-direction: column; }
+.re-flex-row     { flex-direction: row; }
+
+.re-items-start   { align-items: flex-start; }
+.re-items-center  { align-items: center; }
+.re-items-end     { align-items: flex-end; }
+.re-items-stretch { align-items: stretch; }
+
+.re-justify-start   { justify-content: flex-start; }
+.re-justify-center  { justify-content: center; }
+.re-justify-end     { justify-content: flex-end; }
+.re-justify-between { justify-content: space-between; }
+.re-justify-around  { justify-content: space-around; }
+
+.re-flex-1     { flex: 1; }
+.re-flex-auto  { flex: auto; }
+.re-flex-none  { flex: none; }
+.re-flex-grow  { flex-grow: 1; }
+.re-flex-shrink-0 { flex-shrink: 0; }
+
+.re-gap-xxs { gap: var(--re-space-xxs); }
+.re-gap-xs  { gap: var(--re-space-xs); }
+.re-gap-sm  { gap: var(--re-space-sm); }
+.re-gap-md  { gap: var(--re-space-md); }
+.re-gap-lg  { gap: var(--re-space-lg); }
+.re-gap-xl  { gap: var(--re-space-xl); }
+.re-gap-2xl { gap: var(--re-space-2xl); }
+.re-gap-3xl { gap: var(--re-space-3xl); }
+
+/* — Grid helpers — */
+
+.re-grid      { display: grid; }
+.re-grid-2    { display: grid; grid-template-columns: repeat(2, 1fr); }
+.re-grid-3    { display: grid; grid-template-columns: repeat(3, 1fr); }
+.re-grid-4    { display: grid; grid-template-columns: repeat(4, 1fr); }
+
+/* — Width / Height — */
+
+.re-w-full   { width: 100%; }
+.re-h-full   { height: 100%; }
+.re-min-h-screen { min-height: 100vh; }
+
+/* — Position — */
+
+.re-relative  { position: relative; }
+.re-absolute  { position: absolute; }
+.re-fixed     { position: fixed; }
+.re-sticky    { position: sticky; }
+
+/* — Border — */
+
+.re-border    { border: 1px solid var(--re-color-border); }
+.re-border-t  { border-top: 1px solid var(--re-color-border); }
+.re-border-b  { border-bottom: 1px solid var(--re-color-border); }
+
+/* — Border radius — */
+
+.re-rounded-sm   { border-radius: var(--re-radius-sm); }
+.re-rounded-md   { border-radius: var(--re-radius-md); }
+.re-rounded-lg   { border-radius: var(--re-radius-lg); }
+.re-rounded-full { border-radius: var(--re-radius-full); }
+
+/* — Shadows — */
+
+.re-shadow-sm  { box-shadow: var(--re-shadow-sm); }
+.re-shadow-md  { box-shadow: var(--re-shadow-md); }
+.re-shadow-lg  { box-shadow: var(--re-shadow-lg); }
+.re-shadow-xl  { box-shadow: var(--re-shadow-xl); }
+
+/* — Background colors — */
+
+.re-bg-primary   { background-color: var(--re-color-primary); }
+.re-bg-secondary { background-color: var(--re-color-secondary); }
+.re-bg-accent    { background-color: var(--re-color-accent); }
+.re-bg-surface   { background-color: var(--re-color-surface); }
+.re-bg-dark      { background-color: var(--re-color-dark-bg); }
+.re-bg-white     { background-color: var(--re-color-background); }
+
+/* — Cursor — */
+
+.re-cursor-pointer { cursor: pointer; }
+
+/* — Aspect ratio — */
+
+.re-aspect-video { aspect-ratio: 16 / 9; }
+.re-aspect-square { aspect-ratio: 1 / 1; }
+.re-aspect-4-3   { aspect-ratio: 4 / 3; }
+
+
+/* --------------------------------------------------------------------------
+   5. SECTION BASE STYLES
+   -------------------------------------------------------------------------- */
+
+.re-section {
+    position: relative;
+    padding: var(--re-space-6xl) 0;
+    overflow: hidden;
+}
+
+.re-section--dark {
+    background-color: var(--re-color-dark-bg);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.re-section--dark h1,
+.re-section--dark h2,
+.re-section--dark h3,
+.re-section--dark h4,
+.re-section--dark h5,
+.re-section--dark h6 {
+    color: #FFFFFF;
+}
+
+.re-section--dark p {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.re-section--cream {
+    background-color: var(--re-color-accent);
+}
+
+.re-section--surface {
+    background-color: var(--re-color-surface);
+}
+
+.re-section--primary {
+    background-color: var(--re-color-primary);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.re-section--primary h1,
+.re-section--primary h2,
+.re-section--primary h3,
+.re-section--primary h4 {
+    color: #FFFFFF;
+}
+
+.re-section--primary p {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Section with decorative background pattern */
+.re-section--pattern {
+    background-image:
+        radial-gradient(circle at 20% 80%, rgba(var(--re-color-primary-rgb), 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(var(--re-color-secondary-rgb), 0.04) 0%, transparent 50%);
+}
+
+
+/* --------------------------------------------------------------------------
+   6. CONTAINER
+   -------------------------------------------------------------------------- */
+
+.re-container {
+    width: 100%;
+    max-width: var(--re-container-max);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--re-container-pad);
+    padding-right: var(--re-container-pad);
+}
+
+.re-container--narrow {
+    max-width: 800px;
+}
+
+.re-container--wide {
+    max-width: 1440px;
+}
+
+.re-container--full {
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. SECTION HEADERS
+   -------------------------------------------------------------------------- */
+
+.re-section-header {
+    text-align: center;
+    margin-bottom: var(--re-space-4xl);
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Gold uppercase label above the title */
+.re-section-header__label {
+    display: inline-block;
+    font-family: var(--re-font-body);
+    font-size: 0.8125rem;
+    font-weight: var(--re-fw-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--re-color-secondary);
+    margin-bottom: var(--re-space-sm);
+}
+
+/* Main section title */
+.re-section-header__title {
+    font-family: var(--re-font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: var(--re-fw-semibold);
+    color: var(--re-color-text-primary);
+    line-height: var(--re-lh-tight);
+    margin-bottom: var(--re-space-md);
+}
+
+/* Dark section title override */
+.re-section--dark .re-section-header__title {
+    color: #FFFFFF;
+}
+
+.re-section--dark .re-section-header__subtitle {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.re-section--primary .re-section-header__title {
+    color: #FFFFFF;
+}
+
+.re-section--primary .re-section-header__subtitle {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Subtitle / description */
+.re-section-header__subtitle {
+    font-family: var(--re-font-body);
+    font-size: 1.0625rem;
+    font-weight: var(--re-fw-regular);
+    color: var(--re-color-text-light);
+    line-height: var(--re-lh-normal);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Decorative gold divider line */
+.re-section-header__divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--re-space-sm);
+    margin-top: var(--re-space-lg);
+}
+
+.re-section-header__divider::before,
+.re-section-header__divider::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--re-color-secondary);
+}
+
+.re-section-header__divider-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--re-color-secondary);
+    border-radius: var(--re-radius-full);
+    flex-shrink: 0;
+}
+
+/* Alternative: line-only divider */
+.re-section-header__line {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--re-color-secondary), var(--re-color-secondary-light));
+    margin: var(--re-space-lg) auto 0;
+    border-radius: var(--re-radius-full);
+}
+
+/* Left-aligned section header variant */
+.re-section-header--left {
+    text-align: left;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.re-section-header--left .re-section-header__subtitle {
+    margin-left: 0;
+}
+
+.re-section-header--left .re-section-header__divider {
+    justify-content: flex-start;
+}
+
+.re-section-header--left .re-section-header__line {
+    margin-left: 0;
+}
+
+/* White variant for dark / primary backgrounds */
+.re-section-header--white .re-section-header__title {
+    color: #FFFFFF;
+}
+
+.re-section-header--white .re-section-header__subtitle {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.re-section-header--white .re-section-header__label {
+    color: var(--re-color-secondary-light);
+}

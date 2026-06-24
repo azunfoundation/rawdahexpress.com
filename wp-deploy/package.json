@@ -1,0 +1,21 @@
+{
+  "name": "wp-deploy",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "adm-zip": "^0.5.17",
+    "axios": "^1.18.0",
+    "basic-ftp": "^6.0.1",
+    "cheerio": "^1.2.0",
+    "form-data": "^4.0.6",
+    "puppeteer": "^25.1.0",
+    "ssh2-sftp-client": "^12.1.1"
+  }
+}

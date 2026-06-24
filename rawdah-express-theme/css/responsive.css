@@ -1,0 +1,942 @@
+/* ========================================
+   RAWDAH EXPRESS — RESPONSIVE CSS
+   Mobile-first breakpoints with premium UX
+   ======================================== */
+
+/* ========================================
+   BASE: MOBILE FIRST (< 768px)
+   ======================================== */
+
+/* Container */
+.re-container {
+    width: 100%;
+    padding: 0 1.25rem;
+}
+
+/* Section spacing */
+.re-section {
+    padding: 3.5rem 0;
+}
+
+.re-section-header {
+    margin-bottom: 2.5rem;
+}
+
+.re-section-header__title {
+    font-size: 1.9rem;
+}
+
+/* ----------------------------------------
+   HEADER - Mobile
+   ---------------------------------------- */
+.re-header__top-bar {
+    display: none;
+}
+
+.re-header__nav-menu {
+    display: none;
+}
+
+.re-header__phone {
+    display: none;
+}
+
+.re-header__hamburger {
+    display: flex !important;
+}
+
+.re-header__nav {
+    padding: 0;
+}
+
+.re-header__inner {
+    padding: 0 1.25rem;
+    height: 64px;
+}
+
+.re-header__logo img,
+.re-header__logo-img {
+    max-height: 44px;
+    width: auto;
+}
+
+.re-header__cta {
+    display: none;
+}
+
+/* ----------------------------------------
+   MOBILE MENU
+   ---------------------------------------- */
+.re-mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100svh;
+    z-index: 99999;
+    pointer-events: none;
+    visibility: hidden;
+    transition: visibility 0.35s;
+    display: block;
+}
+
+.re-mobile-menu--open {
+    pointer-events: auto;
+    visibility: visible;
+}
+
+.re-mobile-menu__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(12, 24, 33, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 1;
+}
+
+.re-mobile-menu__drawer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(320px, 85vw);
+    height: 100%;
+    background: var(--re-color-background);
+    color: var(--re-color-text-primary);
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem 1.5rem 1.5rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.re-mobile-menu__close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    background: transparent;
+    border: none;
+    color: var(--re-color-text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border-radius: var(--re-radius-full);
+    transition: background-color var(--re-transition-fast);
+}
+
+.re-mobile-menu__close:hover,
+.re-mobile-menu__close:focus {
+    background-color: var(--re-color-border);
+}
+
+.re-mobile-menu__brand {
+    margin-bottom: 2rem;
+    padding-right: 2rem;
+}
+
+.re-mobile-menu__logo {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.re-mobile-menu__logo-text {
+    font-family: var(--re-font-heading);
+    font-size: 1.4rem;
+    font-weight: var(--re-fw-bold);
+    color: var(--re-color-primary);
+}
+
+.re-mobile-menu__nav {
+    margin-bottom: 2rem;
+}
+
+.re-mobile-menu__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.re-mobile-menu__item {
+    margin: 0;
+}
+
+.re-mobile-menu__link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    color: var(--re-color-text-secondary);
+    font-weight: var(--re-fw-medium);
+    font-size: 1.05rem;
+    text-decoration: none;
+    border-radius: var(--re-radius-md);
+    transition: all var(--re-transition-fast);
+}
+
+.re-mobile-menu__link:hover,
+.re-mobile-menu__link:focus {
+    background: rgba(10, 104, 71, 0.05);
+    color: var(--re-color-primary);
+}
+
+.re-mobile-menu__link--active {
+    background: var(--re-color-primary) !important;
+    color: #FFFFFF !important;
+    font-weight: var(--re-fw-semibold);
+}
+
+.re-mobile-menu__cta {
+    margin-top: auto;
+    margin-bottom: 2rem;
+}
+
+.re-mobile-menu__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    margin-bottom: 1.5rem;
+    border-top: 1px solid var(--re-color-border);
+    padding-top: 1.5rem;
+}
+
+.re-mobile-menu__contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--re-color-text-secondary);
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.re-mobile-menu__contact-link:hover {
+    color: var(--re-color-primary);
+}
+
+.re-mobile-menu__contact-link svg {
+    color: var(--re-color-primary);
+}
+
+.re-mobile-menu__social {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-start;
+}
+
+/* ----------------------------------------
+   HERO - Mobile
+   ---------------------------------------- */
+.re-hero {
+    min-height: 100svh;
+    padding: 5rem 0 3rem;
+}
+
+.re-hero__content {
+    text-align: center;
+    padding: 0 1.25rem;
+}
+
+.re-hero__title {
+    font-size: clamp(1.8rem, 7vw, 2.5rem);
+    line-height: 1.25;
+    margin-bottom: 1rem;
+}
+
+.re-hero__subtitle {
+    font-size: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.re-hero__actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.re-hero__actions .re-btn {
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+}
+
+.re-hero__trust {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    margin-top: 2rem;
+}
+
+.re-hero__trust-item {
+    font-size: 0.8rem;
+}
+
+/* ----------------------------------------
+   PACKAGE CARDS - Mobile
+   ---------------------------------------- */
+.re-packages-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.re-card {
+    border-radius: 12px;
+}
+
+/* ----------------------------------------
+   WHY CHOOSE US - Mobile
+   ---------------------------------------- */
+.re-features-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+/* Allow 2-column on larger mobile */
+@media (min-width: 480px) {
+    .re-features-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ----------------------------------------
+   TIMELINE - Mobile
+   ---------------------------------------- */
+.re-timeline {
+    padding: 0;
+}
+
+.re-timeline__line {
+    display: none;
+}
+
+.re-timeline__item {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 3.5rem;
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.re-timeline__item::before {
+    content: attr(data-step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    background: var(--color-secondary, #C5A572);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.re-timeline__item::after {
+    content: '';
+    position: absolute;
+    left: 1.1rem;
+    top: 2.25rem;
+    bottom: -2rem;
+    width: 2px;
+    background: rgba(197, 165, 114, 0.2);
+}
+
+.re-timeline__item:last-child::after {
+    display: none;
+}
+
+.re-timeline__content {
+    width: 100%;
+}
+
+/* ----------------------------------------
+   TESTIMONIALS - Mobile
+   ---------------------------------------- */
+.re-testimonial-slider {
+    padding: 0;
+}
+
+.re-testimonial {
+    padding: 1.75rem;
+}
+
+.re-testimonial__text {
+    font-size: 0.95rem;
+}
+
+/* ----------------------------------------
+   GALLERY - Mobile
+   ---------------------------------------- */
+.re-gallery {
+    columns: 2;
+    gap: 0.75rem;
+}
+
+.re-gallery__item {
+    margin-bottom: 0.75rem;
+    break-inside: avoid;
+}
+
+/* ----------------------------------------
+   FAQ - Mobile
+   ---------------------------------------- */
+.re-accordion__header {
+    padding: 1.1rem 1.25rem;
+    font-size: 0.95rem;
+}
+
+.re-accordion__body-inner {
+    padding: 0 1.25rem 1.25rem;
+    font-size: 0.9rem;
+}
+
+/* ----------------------------------------
+   FOOTER - Mobile
+   ---------------------------------------- */
+.re-footer__grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+}
+
+.re-footer__social {
+    justify-content: center;
+}
+
+.re-footer__col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.re-footer__col ul li {
+    margin-bottom: 0.5rem;
+}
+
+.re-footer__cta-band {
+    text-align: center;
+}
+
+.re-footer__cta-band h3 {
+    font-size: 1.6rem;
+}
+
+.re-footer__bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+}
+
+/* ----------------------------------------
+   PRICING TABLE - Mobile
+   ---------------------------------------- */
+.re-pricing-table {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+/* ----------------------------------------
+   ABOUT PAGE - Mobile
+   ---------------------------------------- */
+.re-about-story__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.re-about-story__image {
+    order: -1;
+}
+
+.re-mvv__grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.re-stats__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+/* ----------------------------------------
+   CONTACT PAGE - Mobile
+   ---------------------------------------- */
+.re-contact__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+/* ----------------------------------------
+   BOOKING FORM - Mobile
+   ---------------------------------------- */
+.re-booking-packages-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.re-booking-rooms-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.re-steps {
+    gap: 0;
+}
+
+.re-step__label {
+    display: none;
+}
+
+.re-step__number {
+    width: 32px;
+    height: 32px;
+    font-size: 0.85rem;
+}
+
+/* ----------------------------------------
+   PACKAGE SINGLE PAGE - Mobile
+   ---------------------------------------- */
+.re-package-layout {
+    flex-direction: column;
+}
+
+.re-package-sidebar {
+    position: static !important;
+    width: 100% !important;
+    order: -1;
+    margin-bottom: 2rem;
+}
+
+.re-package-quickinfo {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* ----------------------------------------
+   PAGE HERO - Mobile
+   ---------------------------------------- */
+.re-page-hero {
+    padding: 5.5rem 0 2.5rem;
+}
+
+.re-page-hero__title {
+    font-size: 1.9rem;
+}
+
+/* ----------------------------------------
+   STICKY MOBILE BOOKING BAR
+   ---------------------------------------- */
+.re-mobile-booking-bar {
+    display: flex;
+}
+
+/* ----------------------------------------
+   GENERAL BUTTONS - Mobile
+   ---------------------------------------- */
+.re-btn--mobile-full {
+    width: 100%;
+    justify-content: center;
+}
+
+/* ========================================
+   TABLET (768px – 1023px)
+   ======================================== */
+@media (min-width: 768px) {
+
+    .re-container {
+        padding: 0 2rem;
+        max-width: 960px;
+        margin: 0 auto;
+    }
+
+    .re-section {
+        padding: 5rem 0;
+    }
+
+    .re-section-header__title {
+        font-size: 2.4rem;
+    }
+
+    /* Header */
+    .re-header__top-bar {
+        display: flex;
+    }
+
+    .re-header__phone {
+        display: flex;
+    }
+
+    .re-header__cta {
+        display: inline-flex;
+    }
+
+    /* Hero */
+    .re-hero__title {
+        font-size: clamp(2.2rem, 5vw, 3rem);
+    }
+
+    .re-hero__actions {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .re-hero__actions .re-btn {
+        width: auto;
+    }
+
+    /* Packages grid */
+    .re-packages-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Features grid */
+    .re-features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    /* Gallery */
+    .re-gallery {
+        columns: 3;
+    }
+
+    /* Pricing */
+    .re-pricing-table {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Footer */
+    .re-footer__grid {
+        grid-template-columns: repeat(2, 1fr);
+        text-align: left;
+    }
+
+    .re-footer__social {
+        justify-content: flex-start;
+    }
+
+    /* About */
+    .re-mvv__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .re-stats__grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Contact */
+    .re-contact__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Booking */
+    .re-booking-rooms-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Package quick info */
+    .re-package-quickinfo {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Mobile booking bar */
+    .re-mobile-booking-bar {
+        display: none;
+    }
+}
+
+/* ========================================
+   DESKTOP (1024px+)
+   ======================================== */
+@media (min-width: 1024px) {
+
+    .re-container {
+        max-width: 1200px;
+        padding: 0 2rem;
+    }
+
+    .re-section {
+        padding: 6rem 0;
+    }
+
+    .re-section-header__title {
+        font-size: 3rem;
+    }
+
+    /* Header */
+    .re-header__hamburger {
+        display: none !important;
+    }
+
+    .re-header__nav-menu {
+        display: flex !important;
+    }
+
+    .re-mobile-menu {
+        display: none !important;
+    }
+
+    /* Hero */
+    .re-hero__title {
+        font-size: clamp(2.8rem, 4.5vw, 4rem);
+    }
+
+    .re-hero__content {
+        text-align: left;
+        max-width: 720px;
+    }
+
+    .re-hero__actions {
+        justify-content: flex-start;
+    }
+
+    .re-hero__trust {
+        justify-content: flex-start;
+    }
+
+    /* Packages */
+    .re-packages-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Features */
+    .re-features-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+
+    /* Timeline */
+    .re-timeline {
+        position: relative;
+    }
+
+    .re-timeline__line {
+        display: block;
+    }
+
+    .re-timeline__item {
+        flex-direction: row;
+        padding-left: 0;
+    }
+
+    .re-timeline__item::before,
+    .re-timeline__item::after {
+        display: none;
+    }
+
+    /* Gallery */
+    .re-gallery {
+        columns: 4;
+    }
+
+    /* Footer */
+    .re-footer__grid {
+        grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    }
+
+    /* Package layout */
+    .re-package-layout {
+        flex-direction: row;
+        gap: 2.5rem;
+        align-items: flex-start;
+    }
+
+    .re-package-main {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .re-package-sidebar {
+        width: 340px;
+        flex-shrink: 0;
+    }
+
+    /* Booking */
+    .re-booking-packages-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Mobile booking bar hidden on desktop */
+    .re-mobile-booking-bar {
+        display: none !important;
+    }
+
+    /* About page */
+    .re-about-story__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+    }
+
+    .re-about-story__image {
+        order: 0;
+    }
+}
+
+/* ========================================
+   WIDE SCREEN (1440px+)
+   ======================================== */
+@media (min-width: 1440px) {
+
+    .re-container {
+        max-width: 1340px;
+    }
+
+    .re-section {
+        padding: 8rem 0;
+    }
+
+    .re-hero__title {
+        font-size: 4.5rem;
+    }
+
+    .re-section-header__title {
+        font-size: 3.5rem;
+    }
+}
+
+/* ========================================
+   TOUCH DEVICE OPTIMIZATIONS
+   ======================================== */
+@media (hover: none) {
+    /* Disable hover animations on touch devices */
+    .re-hover-lift:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .re-hover-shine::before {
+        display: none;
+    }
+
+    .re-card:hover {
+        transform: none;
+    }
+
+    /* Increase tap targets */
+    .re-btn {
+        min-height: 48px;
+        min-width: 120px;
+    }
+
+    .re-accordion__header {
+        min-height: 52px;
+    }
+
+    .re-nav-link,
+    .re-mobile-menu__nav a {
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+    }
+}
+
+/* ========================================
+   HIGH DPI / RETINA SCREENS
+   ======================================== */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .re-header__top-bar {
+        border-bottom-width: 0.5px;
+    }
+}
+
+/* ========================================
+   LANDSCAPE MOBILE (short viewports)
+   ======================================== */
+@media (max-width: 767px) and (orientation: landscape) {
+    .re-hero {
+        min-height: 100vh;
+        padding: 4rem 0 2rem;
+    }
+
+    .re-hero__title {
+        font-size: 1.6rem;
+    }
+
+    .re-page-hero {
+        padding: 4rem 0 2rem;
+    }
+}
+
+/* ========================================
+   FOCUS STATES (Accessibility)
+   ======================================== */
+:focus-visible {
+    outline: 3px solid #C5A572;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #C5A572;
+    outline-offset: 3px;
+}
+
+/* Skip to content */
+.re-skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 100001;
+    background: #0A6847;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0 0 8px 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: top 0.3s;
+}
+
+.re-skip-link:focus {
+    top: 0;
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+@media print {
+    .re-header,
+    .re-footer,
+    .re-whatsapp-float,
+    .re-back-to-top,
+    .re-preloader,
+    .re-mobile-booking-bar,
+    .re-hero__scroll-indicator,
+    .re-btn:not(.re-print-visible) {
+        display: none !important;
+    }
+
+    body {
+        font-size: 12pt;
+        color: #000;
+        background: #fff;
+    }
+
+    .re-page-hero {
+        background: #0A6847 !important;
+        padding: 2rem 0;
+    }
+
+    .re-section {
+        padding: 1.5rem 0;
+    }
+
+    a[href]::after {
+        content: " (" attr(href) ")";
+        font-size: 0.8em;
+        color: #666;
+    }
+}
